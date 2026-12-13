@@ -12,6 +12,7 @@ Each line of the file with smiles strings should be:
 , such as "CC(C)(C)c1ccc2occ(CC(=O)Nc3ccccc3F)c2c1 0".
 """
 import argparse
+import os
 import numpy as np
 import pickle
 import multiprocessing as mp
@@ -31,6 +32,10 @@ def get_pairs(fingerprints, threshold=0.6):
     return pairs
     
 
+DEFAULT_OUTPUT_DIRECTORY = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "pair"
+) + os.sep
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--fp', type=str, help="The path of fingerprints")
@@ -38,10 +43,10 @@ if __name__ == '__main__':
     parser.add_argument('--split', type=int, default=-1, help="The number here is used to specify the index of batch. " + \
                                                         "Note that to accelerate the computing, we can split the data into multiple batches" + \
                                                         "and run multiple batches on different machines." + \
-                                                        "If the dataset to be procesed is small, do not specify the split number and compute ")
-                            multiple batches at different machines simultaneously.")
+                                                        "If the dataset to be processed is small, do not specify the split number; "
+                                                        "otherwise run multiple batches on different machines simultaneously.")
     parser.add_argument('--batch_size', type=int, default=20000)
-    parser.add_argument('--outpath', type=str, default=path+"/alldata/pair/")
+    parser.add_argument('--outpath', type=str, default=DEFAULT_OUTPUT_DIRECTORY)
     parser.add_argument('--threshold', type=float, default=0.6)
     args = parser.parse_args()
     

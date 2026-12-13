@@ -1,6 +1,9 @@
 import pickle
 import sys, os
-sys.path.insert(0, os.path.abspath('/fs/scratch/PCON0005/che268/graphoptimization/model/'))
+MODOF_MODEL_DIRECTORY = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "model"
+)
+sys.path.insert(0, MODOF_MODEL_DIRECTORY)
 from mol_tree import MolTree
 from vocab import Vocab
 from rdkit import Chem
